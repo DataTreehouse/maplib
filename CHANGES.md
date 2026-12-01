@@ -1,6 +1,6 @@
 # Change log
 
-## Unreleased
+## v0.29.0
 ### Breaking changes
 - `Model.get_predicate_iris` and `Model.get_predicate` are removed. Query the predicates and their triples with SPARQL instead, e.g. `SELECT DISTINCT ?p WHERE { ?s ?p ?o }` and `SELECT ?s ?o WHERE { ?s <predicate> ?o }`, which also take `graph=` and `include_graphs=`, or summarise a model with `Model.describe`
 

@@ -1,3 +1,11 @@
+# What's new in v0.29.0
+
+A release of maplib that says more about queries without results and removes two methods that SPARQL replaces. It is the first open-source release on PyPI since v0.24.0, so it also brings the changes of v0.25.0 to v0.28.0. [CHANGES.md](../CHANGES.md) has every change.
+
+- **`Model.get_predicate_iris` and `Model.get_predicate` are removed.** Query the predicates and their triples with SPARQL instead, e.g. `SELECT DISTINCT ?p WHERE { ?s ?p ?o }` and `SELECT ?s ?o WHERE { ?s <predicate> ?o }`, or summarise a model with `Model.describe`.
+- **Hints on queries without results.** `Model.query(debug=True)` names a predicate that is not used in the queried graph and the graphs that do use it, an object that is written like those in the data but is another term (`"42"` where the data has the integer `42`), patterns that join on terms of different kinds, and the conditions of a FILTER that are never true. It no longer reports a solution mapping for queries that an `OFFSET`, the right side of `LATERAL` or a `SERVICE` leaves empty.
+- **`Model.map_default` shows how to use its template.** The template string it returns ends with a usage example in stOTTR comments: a `Model.map` call that maps more data with the same columns, and a query over the mapped data.
+
 # What's new in v0.28.0
 
 A release of maplib Enterprise Edition with RML mappings, a summary of a model's graphs and a SHACL fix. [CHANGES.md](../CHANGES.md) has every change.
